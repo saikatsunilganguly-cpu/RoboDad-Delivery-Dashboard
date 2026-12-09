@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T00:30:00Z",
+ "generated_at": "2026-12-09T01:09:43Z",
  "config": {
   "title": "RoboDad Delivery",
   "tagline": "A real product, run with real Scrum. Live from Jira and GitHub.",
@@ -941,11 +941,6 @@
    "date": "2026-12-07",
    "label": "v2.0",
    "detail": "Motion games with their own jobs"
-  },
-  {
-   "date": "2026-12-28",
-   "label": "Novel release",
-   "detail": "Same Both Ways, the RoboDad story, on Kobo"
   }
  ],
  "signals": [
