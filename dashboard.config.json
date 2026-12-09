@@ -1,0 +1,30 @@
+{
+  "title": "RoboDad Delivery",
+  "tagline": "A real product, run with real Scrum. Live from Jira and GitHub.",
+  "owner": "Saikat Sunil Ganguly",
+  "owner_role": "Product owner and delivery lead",
+  "owner_url": "https://www.linkedin.com/in/saikatsunilganguly/",
+  "app_url": "https://robodad.app",
+  "play_url": "https://play.google.com/store/apps/details?id=app.robodad",
+  "repo_public": true,
+  "show_board_link": false,
+  "sprint_length_days": 14,
+  "exclude_labels": ["jira-sample"],
+  "jira": {
+    "site": "https://saikatganguly.atlassian.net",
+    "project": "SCRUM",
+    "board": 1,
+    "points_field": "customfield_10016",
+    "sprint_field": "customfield_10020"
+  },
+  "github": {"owner": "robodadapp", "repo": "robodad", "branch": "main"},
+  "milestones": [
+    {"date": "2026-10-28", "label": "Web app live", "detail": "From a CONL725 terminal chatbot to robodad.app in one day"},
+    {"date": "2026-11-02", "label": "Android app and closed testing", "detail": "WebView app, 12+ testers"},
+    {"date": "2026-11-19", "label": "Production readiness", "detail": "Safety pass, CI-gated deploys, Play access requested"},
+    {"date": "2026-11-29", "label": "Live on Google Play", "detail": "Canada, US, UK and India"},
+    {"date": "2026-11-30", "label": "O.T.T.O split out", "detail": "One repo, two apps, one clear promise each"},
+    {"date": "2026-12-07", "label": "v2.0", "detail": "Motion games with their own jobs"},
+    {"date": "2026-12-28", "label": "Novel release", "detail": "Same Both Ways, the RoboDad story, on Kobo"}
+  ]
+}

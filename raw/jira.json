@@ -1,0 +1,1970 @@
+{
+ "site": "https://saikatganguly.atlassian.net",
+ "project": "SCRUM",
+ "board": 1,
+ "sprints": [
+  {
+   "id": 2,
+   "name": "RoboDad Sprint 1 \u2013 Foundations",
+   "state": "closed",
+   "goal": "Take RoboDad from a CONL725 terminal chatbot to a live, safe web app for teens with a personality of its own.",
+   "start": "2026-10-26T13:00:00.000Z",
+   "end": "2026-11-08T23:00:00.000Z",
+   "complete": "2026-12-08T23:33:50.219Z"
+  },
+  {
+   "id": 1,
+   "name": "RoboDad Sprint 2 \u2013 Learn, Play & Production-ready",
+   "state": "closed",
+   "goal": "Turn RoboDad into a learn-and-play hub and get it ready for Google Play production.",
+   "start": "2026-11-09T14:00:00.000Z",
+   "end": "2026-11-22T23:00:00.000Z",
+   "complete": "2026-12-08T23:36:34.394Z"
+  },
+  {
+   "id": 5,
+   "name": "RoboDad Sprint 3 \u2013 Launch & Split",
+   "state": "closed",
+   "goal": "Launch on Google Play, split O.T.T.O into its own app, and make the games graphical and hands-on.",
+   "start": "2026-11-23T14:00:00.000Z",
+   "end": "2026-12-06T23:00:00.000Z",
+   "complete": "2026-12-08T23:39:00.162Z"
+  },
+  {
+   "id": 6,
+   "name": "RoboDad Sprint 4 \u2013 Polish & Publish",
+   "state": "active",
+   "goal": "Give each motion game its own job, lock one brand look, and publish the novel.",
+   "start": "2026-12-07T14:00:00.000Z",
+   "end": "2026-12-20T23:00:00.000Z",
+   "complete": null
+  }
+ ],
+ "issues": [
+  {
+   "key": "SCRUM-1",
+   "summary": "Task 1",
+   "type": "Task",
+   "subtask": false,
+   "epic": false,
+   "parent": null,
+   "labels": [
+    "jira-sample"
+   ],
+   "status": "To Do",
+   "cat": "new",
+   "points": null,
+   "sprints": [],
+   "created": "2026-11-29T12:23-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-2",
+   "summary": "Task 2",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": null,
+   "labels": [
+    "jira-sample"
+   ],
+   "status": "In Progress",
+   "cat": "indeterminate",
+   "points": null,
+   "sprints": [],
+   "created": "2026-11-29T12:23-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-3",
+   "summary": "Task 3",
+   "type": "Task",
+   "subtask": false,
+   "epic": false,
+   "parent": null,
+   "labels": [
+    "jira-sample"
+   ],
+   "status": "In Progress",
+   "cat": "indeterminate",
+   "points": null,
+   "sprints": [],
+   "created": "2026-11-29T12:23-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-4",
+   "summary": "Subtask 2.1",
+   "type": "Subtask",
+   "subtask": true,
+   "epic": false,
+   "parent": null,
+   "labels": [
+    "jira-sample"
+   ],
+   "status": "To Do",
+   "cat": "new",
+   "points": null,
+   "sprints": [],
+   "created": "2026-11-29T12:23-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-5",
+   "summary": "RoboDad App \u2014 Features, Polish & Growth",
+   "type": "Epic",
+   "subtask": false,
+   "epic": true,
+   "parent": null,
+   "labels": [
+    "app",
+    "robodad"
+   ],
+   "status": "In Progress",
+   "cat": "indeterminate",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-02T11:28-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-6",
+   "summary": "O.T.T.O Puzzle Hunt \u2014 App Build & Launch",
+   "type": "Epic",
+   "subtask": false,
+   "epic": true,
+   "parent": null,
+   "labels": [
+    "app",
+    "otto",
+    "puzzle-hunt"
+   ],
+   "status": "In Progress",
+   "cat": "indeterminate",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-02T11:28-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-7",
+   "summary": "Otto and the Lost Cartridge \u2014 Novel Publishing",
+   "type": "Epic",
+   "subtask": false,
+   "epic": true,
+   "parent": null,
+   "labels": [
+    "kdp",
+    "novel",
+    "otto"
+   ],
+   "status": "In Progress",
+   "cat": "indeterminate",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-02T11:28-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-8",
+   "summary": "RoboDad Content & Social Growth",
+   "type": "Epic",
+   "subtask": false,
+   "epic": true,
+   "parent": null,
+   "labels": [
+    "content",
+    "robodad",
+    "social",
+    "youtube"
+   ],
+   "status": "In Progress",
+   "cat": "indeterminate",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-02T11:28-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-9",
+   "summary": "Avatar redesign \u2014 merge PR #58 and ship Santa/Chef/Dojo Dad",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-5",
+   "labels": [
+    "avatars",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-02T11:29-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-10",
+   "summary": "Game music \u2014 complete PR #28 (all dad themes for chess, Tile Talk, DAD QUEST, Brain Teasers)",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-5",
+   "labels": [
+    "music",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-02T11:29-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-11",
+   "summary": "Grammar & Vocabulary features \u2014 ship \"coming soon\" slots",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-5",
+   "labels": [
+    "learn",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-02T11:29-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-12",
+   "summary": "Curls + Beard avatar redesign \u2014 review renders before merging hair-redesign branch",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-5",
+   "labels": [
+    "avatars",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-02T11:29-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-13",
+   "summary": "Wire Modern Dad Higgsfield animation clips into the app",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-5",
+   "labels": [
+    "animation",
+    "avatars",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-02T11:29-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-14",
+   "summary": "O.T.T.O hero Otto \u2014 polish animations and keep eyes friendly",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-6",
+   "labels": [
+    "animation",
+    "otto"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-02T11:29-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-15",
+   "summary": "LATERLAND \u2014 build and integrate secret unlockable game in O.T.T.O",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-6",
+   "labels": [
+    "game",
+    "laterland",
+    "otto"
+   ],
+   "status": "To Do",
+   "cat": "new",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-02T11:29-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-16",
+   "summary": "O.T.T.O closed testing \u2014 set up Play Store listing and run closed test",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-6",
+   "labels": [
+    "otto",
+    "play-store"
+   ],
+   "status": "To Do",
+   "cat": "new",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-02T11:29-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-17",
+   "summary": "O.T.T.O social handles \u2014 set up @ottopuzzlehunt YouTube channel",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-6",
+   "labels": [
+    "otto",
+    "social"
+   ],
+   "status": "To Do",
+   "cat": "new",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-02T11:29-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-18",
+   "summary": "Finalize manuscript v1g and upload to KDP for Dec 28 Kindle pre-order",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-7",
+   "labels": [
+    "kdp",
+    "novel"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "sprints": [
+    6
+   ],
+   "created": "2026-12-02T11:30-0500",
+   "resolved": "2026-12-08T18:40-0500"
+  },
+  {
+   "key": "SCRUM-19",
+   "summary": "Book cover \u2014 finalise front \"The Doorway\" and cinema back cover",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-7",
+   "labels": [
+    "cover",
+    "novel"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "sprints": [
+    6
+   ],
+   "created": "2026-12-02T11:30-0500",
+   "resolved": "2026-12-08T18:40-0500"
+  },
+  {
+   "key": "SCRUM-20",
+   "summary": "Illustrated graphic novel version \u2014 plan production using Higgsfield AI",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-7",
+   "labels": [
+    "graphic-novel",
+    "higgsfield",
+    "novel"
+   ],
+   "status": "To Do",
+   "cat": "new",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-02T11:30-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-21",
+   "summary": "YouTube Shorts \u2014 produce \"Dad Fact or Dad Lie?\" series with Higgsfield + ElevenLabs",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-8",
+   "labels": [
+    "higgsfield",
+    "shorts",
+    "youtube"
+   ],
+   "status": "To Do",
+   "cat": "new",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-02T11:30-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-22",
+   "summary": "RoboDad Sleep \u2014 produce video 2 (rainy movie-night living room) and grow channel",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-8",
+   "labels": [
+    "higgsfield",
+    "sleep-videos",
+    "youtube"
+   ],
+   "status": "To Do",
+   "cat": "new",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-02T11:30-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-23",
+   "summary": "TikTok & social \u2014 weekly Higgsfield carousels via Metricool, every other day",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-8",
+   "labels": [
+    "metricool",
+    "social",
+    "tiktok"
+   ],
+   "status": "To Do",
+   "cat": "new",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-02T11:30-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-24",
+   "summary": "Influencer Dad \u2014 finalize character and add to RoboDad app dad roster",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-8",
+   "labels": [
+    "avatars",
+    "robodad",
+    "social"
+   ],
+   "status": "To Do",
+   "cat": "new",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-02T11:30-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-25",
+   "summary": "Merge PR #58 avatar-redesign-santa and deploy to production",
+   "type": "Subtask",
+   "subtask": true,
+   "epic": false,
+   "parent": "SCRUM-9",
+   "labels": [
+    "avatars",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-02T11:31-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-26",
+   "summary": "Review and approve Curls + Beard redesign renders before merge",
+   "type": "Subtask",
+   "subtask": true,
+   "epic": false,
+   "parent": "SCRUM-12",
+   "labels": [
+    "avatars",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-02T11:31-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-27",
+   "summary": "Build remaining PR #28 tracks \u2014 Vocab Duel, Brain Teasers, Lost Cartridge",
+   "type": "Subtask",
+   "subtask": true,
+   "epic": false,
+   "parent": "SCRUM-10",
+   "labels": [
+    "music",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-02T11:31-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-28",
+   "summary": "Proofread v1g \u2014 verify Otto eyes are light blue and all 1a scenes restored",
+   "type": "Subtask",
+   "subtask": true,
+   "epic": false,
+   "parent": "SCRUM-18",
+   "labels": [
+    "novel"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "sprints": [
+    6
+   ],
+   "created": "2026-12-02T11:31-0500",
+   "resolved": "2026-12-08T18:40-0500"
+  },
+  {
+   "key": "SCRUM-29",
+   "summary": "Set up KDP pre-order \u2014 pen name G.S. Linus, Dec 28 release, Version E blurb",
+   "type": "Subtask",
+   "subtask": true,
+   "epic": false,
+   "parent": "SCRUM-18",
+   "labels": [
+    "kdp",
+    "novel"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "sprints": [
+    6
+   ],
+   "created": "2026-12-02T11:31-0500",
+   "resolved": "2026-12-08T18:40-0500"
+  },
+  {
+   "key": "SCRUM-30",
+   "summary": "Export \"The Doorway\" front cover for KDP upload",
+   "type": "Subtask",
+   "subtask": true,
+   "epic": false,
+   "parent": "SCRUM-19",
+   "labels": [
+    "cover",
+    "novel"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "sprints": [
+    6
+   ],
+   "created": "2026-12-02T11:31-0500",
+   "resolved": "2026-12-08T18:40-0500"
+  },
+  {
+   "key": "SCRUM-31",
+   "summary": "Export cinema back cover with Version E blurb for KDP upload",
+   "type": "Subtask",
+   "subtask": true,
+   "epic": false,
+   "parent": "SCRUM-19",
+   "labels": [
+    "cover",
+    "novel"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "sprints": [
+    6
+   ],
+   "created": "2026-12-02T11:31-0500",
+   "resolved": "2026-12-08T18:40-0500"
+  },
+  {
+   "key": "SCRUM-32",
+   "summary": "Produce Shorts ep 1 \u2014 script + Higgsfield visuals + ElevenLabs VO",
+   "type": "Subtask",
+   "subtask": true,
+   "epic": false,
+   "parent": "SCRUM-21",
+   "labels": [
+    "shorts",
+    "youtube"
+   ],
+   "status": "To Do",
+   "cat": "new",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-02T11:31-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-33",
+   "summary": "Produce Sleep video 2 \u2014 rainy movie-night living room, 3 hrs, Higgsfield lo-fi",
+   "type": "Subtask",
+   "subtask": true,
+   "epic": false,
+   "parent": "SCRUM-22",
+   "labels": [
+    "sleep-videos",
+    "youtube"
+   ],
+   "status": "To Do",
+   "cat": "new",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-02T11:31-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-34",
+   "summary": "Set up LATERLAND MAYBES collectibles \u2014 yellow (Dev's), light-blue (Kai's)",
+   "type": "Subtask",
+   "subtask": true,
+   "epic": false,
+   "parent": "SCRUM-15",
+   "labels": [
+    "laterland",
+    "otto"
+   ],
+   "status": "To Do",
+   "cat": "new",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-02T11:31-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-35",
+   "summary": "Set up otto.robodad.app on Render; redirect robodad.ca via Porkbun",
+   "type": "Subtask",
+   "subtask": true,
+   "epic": false,
+   "parent": "SCRUM-16",
+   "labels": [
+    "infrastructure",
+    "otto"
+   ],
+   "status": "To Do",
+   "cat": "new",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-02T11:32-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-36",
+   "summary": "Platform, Safety & Google Play Launch",
+   "type": "Epic",
+   "subtask": false,
+   "epic": true,
+   "parent": null,
+   "labels": [
+    "platform",
+    "robodad"
+   ],
+   "status": "In Progress",
+   "cat": "indeterminate",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-08T18:31-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-37",
+   "summary": "Dad Avatars, Voices & Personality",
+   "type": "Epic",
+   "subtask": false,
+   "epic": true,
+   "parent": null,
+   "labels": [
+    "avatars",
+    "robodad"
+   ],
+   "status": "In Progress",
+   "cat": "indeterminate",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-08T18:31-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-38",
+   "summary": "Learning & Games",
+   "type": "Epic",
+   "subtask": false,
+   "epic": true,
+   "parent": null,
+   "labels": [
+    "games",
+    "learn",
+    "robodad"
+   ],
+   "status": "In Progress",
+   "cat": "indeterminate",
+   "points": null,
+   "sprints": [],
+   "created": "2026-12-08T18:31-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-39",
+   "summary": "Launch RoboDad on the web: LLM chat grounded by the CONL725 NLP pipeline",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-36",
+   "labels": [
+    "llm",
+    "platform",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 8,
+   "sprints": [
+    2
+   ],
+   "created": "2026-12-08T18:32-0500",
+   "resolved": "2026-12-08T18:33-0500"
+  },
+  {
+   "key": "SCRUM-40",
+   "summary": "Teen safety and trust layer: persona, age check, report, crisis wording, privacy and terms",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-36",
+   "labels": [
+    "robodad",
+    "safety",
+    "teens"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 8,
+   "sprints": [
+    2
+   ],
+   "created": "2026-12-08T18:32-0500",
+   "resolved": "2026-12-08T18:33-0500"
+  },
+  {
+   "key": "SCRUM-41",
+   "summary": "Dad voices: read-aloud with device fallback and four named voices",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-37",
+   "labels": [
+    "robodad",
+    "voice"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    2
+   ],
+   "created": "2026-12-08T18:32-0500",
+   "resolved": "2026-12-08T18:33-0500"
+  },
+  {
+   "key": "SCRUM-42",
+   "summary": "Retro looks and decade dads with idle moves and an avatar picker",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-37",
+   "labels": [
+    "looks",
+    "retro",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 8,
+   "sprints": [
+    2
+   ],
+   "created": "2026-12-08T18:32-0500",
+   "resolved": "2026-12-08T18:33-0500"
+  },
+  {
+   "key": "SCRUM-43",
+   "summary": "RoboDad Radio: animated themed music players and original stations",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-5",
+   "labels": [
+    "music",
+    "radio",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 3,
+   "sprints": [
+    2
+   ],
+   "created": "2026-12-08T18:32-0500",
+   "resolved": "2026-12-08T18:33-0500"
+  },
+  {
+   "key": "SCRUM-44",
+   "summary": "Life Skills Belt badges, Daily Dad Challenge, joke cards and the Secret Vault",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-5",
+   "labels": [
+    "badges",
+    "engagement",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    2
+   ],
+   "created": "2026-12-08T18:32-0500",
+   "resolved": "2026-12-08T18:33-0500"
+  },
+  {
+   "key": "SCRUM-45",
+   "summary": "Teacher Dads and Study Hall: focus timer, maths and Spanish",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "learn",
+    "robodad",
+    "study-hall"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    2
+   ],
+   "created": "2026-12-08T18:32-0500",
+   "resolved": "2026-12-08T18:33-0500"
+  },
+  {
+   "key": "SCRUM-46",
+   "summary": "Language practice: French, Spanish, Hindi voices and Marathi/Bengali family courses",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "heritage",
+    "languages",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 8,
+   "sprints": [
+    2
+   ],
+   "created": "2026-12-08T18:32-0500",
+   "resolved": "2026-12-08T18:33-0500"
+  },
+  {
+   "key": "SCRUM-47",
+   "summary": "The Lost Cartridge puzzle hunt and the DAD QUEST 8-bit game",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "arg",
+    "dad-quest",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 8,
+   "sprints": [
+    2
+   ],
+   "created": "2026-12-08T18:33-0500",
+   "resolved": "2026-12-08T18:33-0500"
+  },
+  {
+   "key": "SCRUM-48",
+   "summary": "Android app, Play listing assets and tester programme",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-36",
+   "labels": [
+    "android",
+    "play-store",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    2
+   ],
+   "created": "2026-12-08T18:33-0500",
+   "resolved": "2026-12-08T18:33-0500"
+  },
+  {
+   "key": "SCRUM-49",
+   "summary": "Sleep Sounds mixer, start-screen polish and shuffle-a-look",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-5",
+   "labels": [
+    "chill",
+    "robodad",
+    "ux"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 3,
+   "sprints": [
+    2
+   ],
+   "created": "2026-12-08T18:33-0500",
+   "resolved": "2026-12-08T18:33-0500"
+  },
+  {
+   "key": "SCRUM-50",
+   "summary": "Learning menu: Brain Teasers with Dad, Fact of the Day, Beat Dad chess and the Daily Board",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "brain-teasers",
+    "chess",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    2
+   ],
+   "created": "2026-12-08T18:33-0500",
+   "resolved": "2026-12-08T18:33-0500"
+  },
+  {
+   "key": "SCRUM-51",
+   "summary": "Stand up RoboDad's brand presence: domains, accounts and Play developer account",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-8",
+   "labels": [
+    "accounts",
+    "brand",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 3,
+   "sprints": [
+    2
+   ],
+   "created": "2026-12-08T18:33-0500",
+   "resolved": "2026-12-08T18:33-0500"
+  },
+  {
+   "key": "SCRUM-52",
+   "summary": "First social content: Teacher Dads, tester recruitment, Lost Cartridge teaser and parent cards",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-8",
+   "labels": [
+    "assets",
+    "robodad",
+    "social"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 3,
+   "sprints": [
+    2
+   ],
+   "created": "2026-12-08T18:33-0500",
+   "resolved": "2026-12-08T18:33-0500"
+  },
+  {
+   "key": "SCRUM-53",
+   "summary": "Navigation overhaul: bottom tab bar (Chat, Play, Learn, Chill, Me) and de-duplicated menus",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-5",
+   "labels": [
+    "navigation",
+    "robodad",
+    "ux"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:34-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-54",
+   "summary": "Vocabulary with Dad and Grammar with Dad, with 13 learning badges",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "grammar",
+    "robodad",
+    "vocabulary"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 8,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:34-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-55",
+   "summary": "Tile Talk: crossword tile game against the dads, with per-dad boards and a Bookworm boss",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "robodad",
+    "tile-talk",
+    "word-game"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 8,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:34-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-56",
+   "summary": "Chess upgrades: per-dad boards, smoother moves, per-dad music, clocks and result cards",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "chess",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:34-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-57",
+   "summary": "Study Hall: one clock, three jobs (Study, Kitchen and Workout timers)",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-5",
+   "labels": [
+    "robodad",
+    "study-hall",
+    "timers"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 3,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:34-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-58",
+   "summary": "DAD QUEST remastered: easier, smoother side-scroller",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "dad-quest",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:34-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-59",
+   "summary": "Growth plan: onboarding, review prompt, streaks with a freeze day and anonymous counters",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-5",
+   "labels": [
+    "analytics",
+    "growth",
+    "onboarding",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:34-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-60",
+   "summary": "Hands-on games revamp: Blackout, Crack Dad's Safe, Crossings and Scramble",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "hands-on",
+    "puzzles",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 8,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:34-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-61",
+   "summary": "Head-of-design review priorities: fixes, Dad's awake, discoverability, tidier welcome, polish",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-5",
+   "labels": [
+    "design-review",
+    "robodad",
+    "ux"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:35-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-62",
+   "summary": "Mall Arcade: tickets, Prize Counter, cartridge fragments and two new cabinets",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "arcade",
+    "rewards",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 8,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:35-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-63",
+   "summary": "Text games become drawn scenes: Vocab Duel battle, Puzzle Run, Tense Trouble, garage rooms",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "game-design",
+    "robodad",
+    "scenes"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 8,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:35-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-64",
+   "summary": "Game music and sound in the app's own engine: Mountain King, phonk, Tile Talk loops, boss music",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-5",
+   "labels": [
+    "music",
+    "robodad",
+    "sfx"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:35-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-65",
+   "summary": "Avatars come alive: skin tones, per-dad faces, animation rig, smoother moves and hair",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-37",
+   "labels": [
+    "animation",
+    "avatars",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 8,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:35-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-66",
+   "summary": "Shuffle fixes: music keeps playing and the shuffle badge turns into Undo",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-5",
+   "labels": [
+    "bug",
+    "robodad",
+    "shuffle"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 2,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:35-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-67",
+   "summary": "Websites revamp: robodad.ca for parents and robodad.online Learn with Dad hub",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-36",
+   "labels": [
+    "robodad",
+    "websites"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 3,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:35-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-68",
+   "summary": "Production readiness: Play Console fixes, pre-production safety pass and CI-gated deploys",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-36",
+   "labels": [
+    "ci",
+    "play-store",
+    "robodad",
+    "safety"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 8,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:35-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-69",
+   "summary": "O.T.T.O identity: name, icon and social kit, handles, and the decision to split from RoboDad",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-6",
+   "labels": [
+    "brand",
+    "otto"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 3,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:35-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-70",
+   "summary": "Novel story development: drafts 1a\u20131e compared and 1e chosen as the story base",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-7",
+   "labels": [
+    "novel",
+    "story"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:35-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-71",
+   "summary": "Social publishing stack: Metricool weekly automation, Typefully, LinkedIn page and GitHub org",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-8",
+   "labels": [
+    "robodad",
+    "scheduling",
+    "social"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 3,
+   "sprints": [
+    1
+   ],
+   "created": "2026-12-08T18:35-0500",
+   "resolved": "2026-12-08T18:36-0500"
+  },
+  {
+   "key": "SCRUM-72",
+   "summary": "Bold avatar redesign: Dojo Dad, Chef Dad, Christmas Dad and a Gamer Dad refresh",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-37",
+   "labels": [
+    "avatars",
+    "redesign",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-08T18:36-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-73",
+   "summary": "Modern Dad's new moves, then every dad learns them",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-37",
+   "labels": [
+    "animation",
+    "higgsfield",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-08T18:36-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-74",
+   "summary": "Google Play production launch: RoboDad live in Canada, US, UK and India",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-36",
+   "labels": [
+    "launch",
+    "play-store",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 3,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-08T18:36-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-75",
+   "summary": "Ask your real one: send Dad's question to a real parent, plus share and parent links",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-5",
+   "labels": [
+    "growth",
+    "parents",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 3,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-08T18:37-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-76",
+   "summary": "Hero dad showtime: gaze following, signature entrances, spotlight and costume-change spin",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-37",
+   "labels": [
+    "animation",
+    "hero",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-08T18:37-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-77",
+   "summary": "Split O.T.T.O out of RoboDad into its own Android app",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-6",
+   "labels": [
+    "android",
+    "otto",
+    "split"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 8,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-08T18:37-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-78",
+   "summary": "Level up, kiddo: XP, levels and a games glow-up",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "games",
+    "robodad",
+    "xp"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-08T18:37-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-79",
+   "summary": "Dad's Safe rebuilt: faster entry, stepped hints, weekly Master Vault, no scrolling",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "dads-safe",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-08T18:37-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-80",
+   "summary": "Motion games: same learning, busy hands (Sort It!, Analogy Lanes, Meteors and more)",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "learn",
+    "motion-games",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 8,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-08T18:37-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-81",
+   "summary": "Hero Otto and Otto's Night Watch",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-6",
+   "labels": [
+    "animation",
+    "otto"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-08T18:37-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-82",
+   "summary": "LATERLAND: DAD QUEST renamed, Otto runs the hunt, and the reveal sequence",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-6",
+   "labels": [
+    "laterland",
+    "otto"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-08T18:37-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-83",
+   "summary": "Games polish: full-screen teasers, soundtracks, set dressing, setup screens, games-first Play tab",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "music",
+    "polish",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-08T18:37-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-84",
+   "summary": "Analogy Lanes upgrade: glowing gates, bigger Dad, camera motion, cones removed",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "analogy-lanes",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 3,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-08T18:37-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-85",
+   "summary": "Novel revision 1e \u2192 1f \u2192 1g: continuity pass, restored scenes and first cover",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-7",
+   "labels": [
+    "novel",
+    "revision"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 8,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-08T18:37-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-86",
+   "summary": "RoboDad Shorts set up: @robodadfacts, 'Dad Fact or Dad Lie?' format and Influencer Dad",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-8",
+   "labels": [
+    "shorts",
+    "youtube"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 3,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-08T18:37-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-87",
+   "summary": "RoboDad Sleep channel: @robodadsleep, painted lo-fi style and the first video",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-8",
+   "labels": [
+    "sleep-videos",
+    "youtube"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 3,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-08T18:37-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-88",
+   "summary": "TikTok carousel engine: Higgsfield photo carousels every other day",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-8",
+   "labels": [
+    "carousels",
+    "tiktok"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 2,
+   "sprints": [
+    5
+   ],
+   "created": "2026-12-08T18:37-0500",
+   "resolved": "2026-12-08T18:38-0500"
+  },
+  {
+   "key": "SCRUM-89",
+   "summary": "Analogy Lanes: pop-up words no longer cover the answer gates",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "analogy-lanes",
+    "bug",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 1,
+   "sprints": [
+    6
+   ],
+   "created": "2026-12-08T18:39-0500",
+   "resolved": "2026-12-08T18:39-0500"
+  },
+  {
+   "key": "SCRUM-90",
+   "summary": "Three games, three jobs: Word Blaster, Phrase Meteors, Maths Meteors and the Meteor Storm daily",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "meteors",
+    "motion-games",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    6
+   ],
+   "created": "2026-12-08T18:39-0500",
+   "resolved": "2026-12-08T18:39-0500"
+  },
+  {
+   "key": "SCRUM-91",
+   "summary": "Analogy Lanes: 108 analogies, twists, Boss gate, rematches and link types",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-38",
+   "labels": [
+    "analogy-lanes",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    6
+   ],
+   "created": "2026-12-08T18:39-0500",
+   "resolved": "2026-12-08T18:39-0500"
+  },
+  {
+   "key": "SCRUM-92",
+   "summary": "One brand everywhere: Arcade Night look and free TikTok publishing via Buffer",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-8",
+   "labels": [
+    "brand",
+    "buffer",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 3,
+   "sprints": [
+    6
+   ],
+   "created": "2026-12-08T18:39-0500",
+   "resolved": "2026-12-08T18:39-0500"
+  },
+  {
+   "key": "SCRUM-93",
+   "summary": "Publish 'Same Both Ways' as a Kobo pre-order for 28 Dec, with final covers",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-7",
+   "labels": [
+    "kobo",
+    "novel",
+    "publishing"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "sprints": [
+    6
+   ],
+   "created": "2026-12-08T18:39-0500",
+   "resolved": "2026-12-08T18:39-0500"
+  },
+  {
+   "key": "SCRUM-94",
+   "summary": "robodad-agents: public repo of Claude agents for RoboDad and O.T.T.O",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-36",
+   "labels": [
+    "agents",
+    "github",
+    "robodad"
+   ],
+   "status": "Done",
+   "cat": "done",
+   "points": 2,
+   "sprints": [
+    6
+   ],
+   "created": "2026-12-08T18:39-0500",
+   "resolved": "2026-12-08T18:39-0500"
+  },
+  {
+   "key": "SCRUM-95",
+   "summary": "Set up the novel on Apple Books, Google Play Books and Barnes & Noble Press",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-7",
+   "labels": [
+    "novel",
+    "publishing"
+   ],
+   "status": "To Do",
+   "cat": "new",
+   "points": 3,
+   "sprints": [
+    6
+   ],
+   "created": "2026-12-08T18:39-0500",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-96",
+   "summary": "Chapter-opener ink illustrations (prologue, 17 chapters, epilogue) with Higgsfield",
+   "type": "Story",
+   "subtask": false,
+   "epic": false,
+   "parent": "SCRUM-7",
+   "labels": [
+    "higgsfield",
+    "illustrations",
+    "novel"
+   ],
+   "status": "To Do",
+   "cat": "new",
+   "points": 5,
+   "sprints": [
+    6
+   ],
+   "created": "2026-12-08T18:39-0500",
+   "resolved": null
+  }
+ ]
+}

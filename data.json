@@ -1,0 +1,993 @@
+{
+ "generated_at": "2026-12-09T00:30:00Z",
+ "config": {
+  "title": "RoboDad Delivery",
+  "tagline": "A real product, run with real Scrum. Live from Jira and GitHub.",
+  "owner": "Saikat Sunil Ganguly",
+  "owner_role": "Product owner and delivery lead",
+  "owner_url": "https://www.linkedin.com/in/saikatsunilganguly/",
+  "app_url": "https://robodad.app",
+  "play_url": "https://play.google.com/store/apps/details?id=app.robodad",
+  "repo_public": true,
+  "show_board_link": false
+ },
+ "sources": {
+  "jira_board": null,
+  "repo": "https://github.com/robodadapp/robodad"
+ },
+ "totals": {
+  "stories_done": 64,
+  "points_done": 284.0,
+  "sprints_closed": 3,
+  "releases": 82,
+  "latest_version": "2.1",
+  "latest_release_date": "2026-12-08T03:41:02Z",
+  "prs_merged": 72,
+  "commits": 349,
+  "first_commit": "2026-10-28T18:48:02Z",
+  "days_live": 41,
+  "velocity_avg3": 87.7,
+  "items_avg3": 18.7
+ },
+ "active": {
+  "id": 6,
+  "name": "RoboDad Sprint 4 – Polish & Publish",
+  "short": "S4",
+  "state": "active",
+  "goal": "Give each motion game its own job, lock one brand look, and publish the novel.",
+  "start": "2026-12-07T14:00:00Z",
+  "end": "2026-12-20T23:00:00Z",
+  "completed_points": 21.0,
+  "completed_items": 8,
+  "scope_points": 29.0,
+  "scope_items": 10,
+  "spill_items": 0,
+  "spill_points": 0,
+  "day": 2,
+  "days": 14,
+  "points_done": 21.0,
+  "points_total": 29.0,
+  "items_done": 8,
+  "items_total": 10,
+  "items_in_progress": 0,
+  "burnup": [
+   {
+    "date": "2026-12-07",
+    "done": 0
+   },
+   {
+    "date": "2026-12-08",
+    "done": 21.0
+   },
+   {
+    "date": "2026-12-09",
+    "done": 21.0
+   }
+  ]
+ },
+ "sprints": [
+  {
+   "id": 2,
+   "name": "RoboDad Sprint 1 – Foundations",
+   "short": "S1",
+   "state": "closed",
+   "goal": "Take RoboDad from a CONL725 terminal chatbot to a live, safe web app for teens with a personality of its own.",
+   "start": "2026-10-26T13:00:00Z",
+   "end": "2026-11-08T23:00:00Z",
+   "completed_points": 77.0,
+   "completed_items": 14,
+   "scope_points": 77.0,
+   "scope_items": 14,
+   "spill_items": 0,
+   "spill_points": 0
+  },
+  {
+   "id": 1,
+   "name": "RoboDad Sprint 2 – Learn, Play & Production-ready",
+   "short": "S2",
+   "state": "closed",
+   "goal": "Turn RoboDad into a learn-and-play hub and get it ready for Google Play production.",
+   "start": "2026-11-09T14:00:00Z",
+   "end": "2026-11-22T23:00:00Z",
+   "completed_points": 105.0,
+   "completed_items": 21,
+   "scope_points": 105.0,
+   "scope_items": 21,
+   "spill_items": 0,
+   "spill_points": 0
+  },
+  {
+   "id": 5,
+   "name": "RoboDad Sprint 3 – Launch & Split",
+   "short": "S3",
+   "state": "closed",
+   "goal": "Launch on Google Play, split O.T.T.O into its own app, and make the games graphical and hands-on.",
+   "start": "2026-11-23T14:00:00Z",
+   "end": "2026-12-06T23:00:00Z",
+   "completed_points": 81.0,
+   "completed_items": 21,
+   "scope_points": 81.0,
+   "scope_items": 21,
+   "spill_items": 0,
+   "spill_points": 0
+  },
+  {
+   "id": 6,
+   "name": "RoboDad Sprint 4 – Polish & Publish",
+   "short": "S4",
+   "state": "active",
+   "goal": "Give each motion game its own job, lock one brand look, and publish the novel.",
+   "start": "2026-12-07T14:00:00Z",
+   "end": "2026-12-20T23:00:00Z",
+   "completed_points": 21.0,
+   "completed_items": 8,
+   "scope_points": 29.0,
+   "scope_items": 10,
+   "spill_items": 0,
+   "spill_points": 0
+  }
+ ],
+ "forecast": {
+  "open_items": 10,
+  "open_points": 8.0,
+  "estimated_pct": 20,
+  "samples": [
+   14,
+   21,
+   21
+  ],
+  "p50_sprints": 1,
+  "p85_sprints": 1,
+  "p50_date": "2026-12-20T23:00:00Z",
+  "p85_date": "2026-12-20T23:00:00Z"
+ },
+ "epics": [
+  {
+   "key": "SCRUM-38",
+   "name": "Learning & Games",
+   "done_points": 113.0,
+   "open_points": 0,
+   "done_items": 19,
+   "open_items": 0
+  },
+  {
+   "key": "SCRUM-5",
+   "name": "RoboDad App — Features, Polish & Growth",
+   "done_points": 39.0,
+   "open_points": 0,
+   "done_items": 15,
+   "open_items": 0
+  },
+  {
+   "key": "SCRUM-36",
+   "name": "Platform, Safety & Google Play Launch",
+   "done_points": 37.0,
+   "open_points": 0,
+   "done_items": 7,
+   "open_items": 0
+  },
+  {
+   "key": "SCRUM-37",
+   "name": "Dad Avatars, Voices & Personality",
+   "done_points": 36.0,
+   "open_points": 0,
+   "done_items": 6,
+   "open_items": 0
+  },
+  {
+   "key": "SCRUM-7",
+   "name": "Otto and the Lost Cartridge — Novel Publishing",
+   "done_points": 18.0,
+   "open_points": 8.0,
+   "done_items": 5,
+   "open_items": 3
+  },
+  {
+   "key": "SCRUM-6",
+   "name": "O.T.T.O Puzzle Hunt — App Build & Launch",
+   "done_points": 21.0,
+   "open_points": 0.0,
+   "done_items": 5,
+   "open_items": 3
+  },
+  {
+   "key": "SCRUM-8",
+   "name": "RoboDad Content & Social Growth",
+   "done_points": 20.0,
+   "open_points": 0.0,
+   "done_items": 7,
+   "open_items": 4
+  }
+ ],
+ "active_items": [
+  {
+   "key": "SCRUM-95",
+   "summary": "Set up the novel on Apple Books, Google Play Books and Barnes & Noble Press",
+   "status": "To Do",
+   "cat": "new",
+   "points": 3,
+   "epic": "Otto and the Lost Cartridge — Novel Publishing",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-96",
+   "summary": "Chapter-opener ink illustrations (prologue, 17 chapters, epilogue) with Higgsfield",
+   "status": "To Do",
+   "cat": "new",
+   "points": 5,
+   "epic": "Otto and the Lost Cartridge — Novel Publishing",
+   "resolved": null
+  },
+  {
+   "key": "SCRUM-18",
+   "summary": "Finalize manuscript v1g and upload to KDP for Dec 28 Kindle pre-order",
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "epic": "Otto and the Lost Cartridge — Novel Publishing",
+   "resolved": "2026-12-08T23:40:00Z"
+  },
+  {
+   "key": "SCRUM-19",
+   "summary": "Book cover — finalise front \"The Doorway\" and cinema back cover",
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "epic": "Otto and the Lost Cartridge — Novel Publishing",
+   "resolved": "2026-12-08T23:40:00Z"
+  },
+  {
+   "key": "SCRUM-89",
+   "summary": "Analogy Lanes: pop-up words no longer cover the answer gates",
+   "status": "Done",
+   "cat": "done",
+   "points": 1,
+   "epic": "Learning & Games",
+   "resolved": "2026-12-08T23:39:00Z"
+  },
+  {
+   "key": "SCRUM-90",
+   "summary": "Three games, three jobs: Word Blaster, Phrase Meteors, Maths Meteors and the Meteor Storm daily",
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "epic": "Learning & Games",
+   "resolved": "2026-12-08T23:39:00Z"
+  },
+  {
+   "key": "SCRUM-91",
+   "summary": "Analogy Lanes: 108 analogies, twists, Boss gate, rematches and link types",
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "epic": "Learning & Games",
+   "resolved": "2026-12-08T23:39:00Z"
+  },
+  {
+   "key": "SCRUM-92",
+   "summary": "One brand everywhere: Arcade Night look and free TikTok publishing via Buffer",
+   "status": "Done",
+   "cat": "done",
+   "points": 3,
+   "epic": "RoboDad Content & Social Growth",
+   "resolved": "2026-12-08T23:39:00Z"
+  },
+  {
+   "key": "SCRUM-93",
+   "summary": "Publish 'Same Both Ways' as a Kobo pre-order for 28 Dec, with final covers",
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "epic": "Otto and the Lost Cartridge — Novel Publishing",
+   "resolved": "2026-12-08T23:39:00Z"
+  },
+  {
+   "key": "SCRUM-94",
+   "summary": "robodad-agents: public repo of Claude agents for RoboDad and O.T.T.O",
+   "status": "Done",
+   "cat": "done",
+   "points": 2,
+   "epic": "Platform, Safety & Google Play Launch",
+   "resolved": "2026-12-08T23:39:00Z"
+  }
+ ],
+ "recent_done": [
+  {
+   "key": "SCRUM-19",
+   "summary": "Book cover — finalise front \"The Doorway\" and cinema back cover",
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "epic": "Otto and the Lost Cartridge — Novel Publishing",
+   "resolved": "2026-12-08T23:40:00Z"
+  },
+  {
+   "key": "SCRUM-18",
+   "summary": "Finalize manuscript v1g and upload to KDP for Dec 28 Kindle pre-order",
+   "status": "Done",
+   "cat": "done",
+   "points": null,
+   "epic": "Otto and the Lost Cartridge — Novel Publishing",
+   "resolved": "2026-12-08T23:40:00Z"
+  },
+  {
+   "key": "SCRUM-94",
+   "summary": "robodad-agents: public repo of Claude agents for RoboDad and O.T.T.O",
+   "status": "Done",
+   "cat": "done",
+   "points": 2,
+   "epic": "Platform, Safety & Google Play Launch",
+   "resolved": "2026-12-08T23:39:00Z"
+  },
+  {
+   "key": "SCRUM-93",
+   "summary": "Publish 'Same Both Ways' as a Kobo pre-order for 28 Dec, with final covers",
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "epic": "Otto and the Lost Cartridge — Novel Publishing",
+   "resolved": "2026-12-08T23:39:00Z"
+  },
+  {
+   "key": "SCRUM-92",
+   "summary": "One brand everywhere: Arcade Night look and free TikTok publishing via Buffer",
+   "status": "Done",
+   "cat": "done",
+   "points": 3,
+   "epic": "RoboDad Content & Social Growth",
+   "resolved": "2026-12-08T23:39:00Z"
+  },
+  {
+   "key": "SCRUM-91",
+   "summary": "Analogy Lanes: 108 analogies, twists, Boss gate, rematches and link types",
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "epic": "Learning & Games",
+   "resolved": "2026-12-08T23:39:00Z"
+  },
+  {
+   "key": "SCRUM-90",
+   "summary": "Three games, three jobs: Word Blaster, Phrase Meteors, Maths Meteors and the Meteor Storm daily",
+   "status": "Done",
+   "cat": "done",
+   "points": 5,
+   "epic": "Learning & Games",
+   "resolved": "2026-12-08T23:39:00Z"
+  },
+  {
+   "key": "SCRUM-89",
+   "summary": "Analogy Lanes: pop-up words no longer cover the answer gates",
+   "status": "Done",
+   "cat": "done",
+   "points": 1,
+   "epic": "Learning & Games",
+   "resolved": "2026-12-08T23:39:00Z"
+  }
+ ],
+ "weekly": [
+  {
+   "week": "2026-10-26",
+   "commits": 66,
+   "prs": 0,
+   "releases": 1
+  },
+  {
+   "week": "2026-11-02",
+   "commits": 41,
+   "prs": 0,
+   "releases": 1
+  },
+  {
+   "week": "2026-11-09",
+   "commits": 85,
+   "prs": 19,
+   "releases": 15
+  },
+  {
+   "week": "2026-11-16",
+   "commits": 88,
+   "prs": 28,
+   "releases": 39
+  },
+  {
+   "week": "2026-11-23",
+   "commits": 11,
+   "prs": 2,
+   "releases": 2
+  },
+  {
+   "week": "2026-11-30",
+   "commits": 53,
+   "prs": 20,
+   "releases": 21
+  },
+  {
+   "week": "2026-12-07",
+   "commits": 5,
+   "prs": 3,
+   "releases": 3
+  }
+ ],
+ "flow": {
+  "pr_cycle_median_h": 0.3,
+  "pr_cycle_p85_h": 9.8,
+  "pr_cycle_recent_median_h": 0.2,
+  "prs_last14": 25,
+  "releases_last14": 26,
+  "commits_last14": 68,
+  "pr_count": 72
+ },
+ "releases": [
+  {
+   "version": "2.1",
+   "date": "2026-12-08T03:41:02Z",
+   "title": "A new road every run",
+   "items": [
+    "Analogy Lanes now has 108 analogies instead of 12, and each run picks ones you haven't driven yet.",
+    "Twists on the road: Flipped gates move the blank, \"Which link?\" gates ask what joins the two pairs, and every run ends on a gold Boss gate worth double points.",
+    "Miss one and it comes back a few gates later as a Rematch, and again at the start of your next run."
+   ]
+  },
+  {
+   "version": "2.0",
+   "date": "2026-12-07T20:23:58Z",
+   "title": "Three games, three jobs",
+   "items": [
+    "Word Blaster: Dad gives you the meaning, the meteor breaks into letters, and you shoot them in order to spell the word. Tap the letters or just type them. Three wrong letters and the word's gone.",
+    "Phrase Meteors: pull the phrase's words in with your tractor beam in the right order, and shoot the decoys before they hit your base. Finish it and you'll hear it out loud. Works in French, Spanish, Hindi, Marathi and Bengali.",
+    "Maths Meteors: now you defend your base. Shoot the three wrong answers and let the right one land in your reactor. Blast the right one and it's gone, so check every answer."
+   ]
+  },
+  {
+   "version": "1.99",
+   "date": "2026-12-07T19:01:24Z",
+   "title": "Eyes on the road",
+   "items": [
+    "Analogy Lanes: pop-up words like \"NITRO!\" and \"Dodge!\" now fade out before they reach the answer gates, so they never cover a word you're still reading.",
+    "The \"+10\" and streak cheers now float above the gate, so you can still see which word was right."
+   ]
+  },
+  {
+   "version": "1.98",
+   "date": "2026-12-04T20:04:59Z",
+   "title": "Through the gate",
+   "items": [
+    "Analogy Lanes: the answer signs are now glowing gates. The gate you're lined up with shines brighter, and the right one lights up green when you drive through.",
+    "Dad's car is bigger, with a big readable face: a grin on a streak, shades at five in a row, a fist pump on a win and a wince on a bump.",
+    "The camera follows you, leans into your turns and punches in on a win. A right answer now bursts into light, rings and speed lines."
+   ]
+  },
+  {
+   "version": "1.97",
+   "date": "2026-12-02T07:41:52Z",
+   "title": "The band is watching",
+   "items": [
+    "Motion game music now follows how you're doing: a streak brings in more instruments, and on your last heart the beat speeds up.",
+    "Brain teasers have music too: a mellow groove for the hands-on games and Dad's Safe, slow lo-fi for puzzles, and a ticking chase for Blackout Blitz that speeds up in the last ten seconds.",
+    "A ♪ button at the top of every brain teaser turns it off. If you've already got the Radio on, your station keeps playing."
+   ]
+  },
+  {
+   "version": "1.96",
+   "date": "2026-12-02T07:35:49Z",
+   "title": "Games first, chores second",
+   "items": [
+    "The Play tab opens on the games. Your player card is slimmer, and the daily quests fold into one row that shows your progress and the chest. Tap it to see them all.",
+    "When the chest is ready to open, the quests open on their own so you don't miss it.",
+    "Brain teasers no longer leave a sliver of scroll at the bottom of the screen."
+   ]
+  },
+  {
+   "version": "1.95",
+   "date": "2026-12-02T07:32:07Z",
+   "title": "Pick your fighter",
+   "items": [
+    "Tile Talk and Beat Dad open on a setup screen: pick your dad, your board and the clock, then hit Play. How to play is tucked into a fold you can open.",
+    "The buttons you use every turn stay at the bottom of the screen while you play. Everything else is under ⋯ More.",
+    "New game takes you back to the setup screen, so switching dads is one tap away. If a game is still going, it tells you before you leave it."
+   ]
+  },
+  {
+   "version": "1.94",
+   "date": "2026-12-02T07:32:07Z",
+   "title": "Set dressing",
+   "items": [
+    "The motion games menu shows each game's picture from the Play hub, split into Word games and Blast games.",
+    "Every motion game's start card has its picture at the top, so you know where you landed.",
+    "Sort It! moved into a sorting room: sentences drop out of a chute onto a moving conveyor belt, and the warning lamps flash when one gets close to the bins."
+   ]
+  }
+ ],
+ "all_releases": [
+  {
+   "version": "2.1",
+   "date": "2026-12-08T03:41:02Z",
+   "title": "A new road every run"
+  },
+  {
+   "version": "2.0",
+   "date": "2026-12-07T20:23:58Z",
+   "title": "Three games, three jobs"
+  },
+  {
+   "version": "1.99",
+   "date": "2026-12-07T19:01:24Z",
+   "title": "Eyes on the road"
+  },
+  {
+   "version": "1.98",
+   "date": "2026-12-04T20:04:59Z",
+   "title": "Through the gate"
+  },
+  {
+   "version": "1.97",
+   "date": "2026-12-02T07:41:52Z",
+   "title": "The band is watching"
+  },
+  {
+   "version": "1.96",
+   "date": "2026-12-02T07:35:49Z",
+   "title": "Games first, chores second"
+  },
+  {
+   "version": "1.95",
+   "date": "2026-12-02T07:32:07Z",
+   "title": "Pick your fighter"
+  },
+  {
+   "version": "1.94",
+   "date": "2026-12-02T07:32:07Z",
+   "title": "Set dressing"
+  },
+  {
+   "version": "1.93",
+   "date": "2026-12-02T07:15:04Z",
+   "title": "Now with a soundtrack"
+  },
+  {
+   "version": "1.92",
+   "date": "2026-12-02T07:09:25Z",
+   "title": "The whole screen is yours"
+  },
+  {
+   "version": "1.91",
+   "date": "2026-12-02T07:02:13Z",
+   "title": "Have you tried turning it off and on again"
+  },
+  {
+   "version": "1.90",
+   "date": "2026-12-02T06:02:33Z",
+   "title": "Blow on it twice"
+  },
+  {
+   "version": "1.89",
+   "date": "2026-12-02T04:55:13Z",
+   "title": "Out of order"
+  },
+  {
+   "version": "1.88",
+   "date": "2026-12-01T21:39:13Z",
+   "title": "Otto's Night Watch"
+  },
+  {
+   "version": "1.87",
+   "date": "2026-12-01T07:02:41Z",
+   "title": "Otto wakes up"
+  },
+  {
+   "version": "1.86",
+   "date": "2026-12-01T06:05:15Z",
+   "title": "Hands busy, brain busier"
+  },
+  {
+   "version": "1.85",
+   "date": "2026-12-01T06:02:55Z",
+   "title": "Dad's Safe, rebuilt"
+  },
+  {
+   "version": "1.84",
+   "date": "2026-12-01T01:47:39Z",
+   "title": "Level up, kiddo"
+  },
+  {
+   "version": "1.83",
+   "date": "2026-11-30T23:19:57Z",
+   "title": "One dad, one promise"
+  },
+  {
+   "version": "1.82",
+   "date": "2026-11-30T22:57:32Z",
+   "title": "Dad makes an entrance"
+  },
+  {
+   "version": "1.81",
+   "date": "2026-11-30T22:23:19Z",
+   "title": "Dad looks at you now"
+  },
+  {
+   "version": "1.80",
+   "date": "2026-11-30T04:32:40Z",
+   "title": "RoboDad is on Google Play"
+  },
+  {
+   "version": "1.79",
+   "date": "2026-11-30T04:32:40Z",
+   "title": "Send Dad's question to your real one"
+  },
+  {
+   "version": "1.78",
+   "date": "2026-11-30T04:29:34Z",
+   "title": "Every dad learned Modern Dad's moves"
+  },
+  {
+   "version": "1.77",
+   "date": "2026-11-26T03:54:38Z",
+   "title": "Gamer Dad got a fresh look"
+  },
+  {
+   "version": "1.76",
+   "date": "2026-11-26T03:54:38Z",
+   "title": "Modern Dad has new moves"
+  },
+  {
+   "version": "1.75",
+   "date": "2026-11-21T16:58:27Z",
+   "title": "White pieces you can actually see"
+  },
+  {
+   "version": "1.74",
+   "date": "2026-11-20T03:47:09Z",
+   "title": "Ask Dad why, then actually ask"
+  },
+  {
+   "version": "1.73",
+   "date": "2026-11-20T02:13:34Z",
+   "title": "Dad listens better, even on a slow day"
+  },
+  {
+   "version": "1.72",
+   "date": "2026-11-20T02:13:34Z",
+   "title": "Sound effects and room music"
+  },
+  {
+   "version": "1.71",
+   "date": "2026-11-18T02:53:35Z",
+   "title": "New websites for parents and for learning"
+  },
+  {
+   "version": "1.70",
+   "date": "2026-11-18T00:51:05Z",
+   "title": "Hands-on, round two: beat Dad, every day"
+  },
+  {
+   "version": "1.69",
+   "date": "2026-11-17T20:13:35Z",
+   "title": "The shuffle button says what it does"
+  },
+  {
+   "version": "1.68",
+   "date": "2026-11-17T19:40:44Z",
+   "title": "Shuffle that keeps the music going"
+  },
+  {
+   "version": "1.67",
+   "date": "2026-11-17T16:50:25Z",
+   "title": "Better curls, better beard"
+  },
+  {
+   "version": "1.66",
+   "date": "2026-11-17T13:27:42Z",
+   "title": "Hair, beards and bouncier moves"
+  },
+  {
+   "version": "1.65",
+   "date": "2026-11-17T13:10:15Z",
+   "title": "Smoother moves"
+  },
+  {
+   "version": "1.64",
+   "date": "2026-11-17T13:02:13Z",
+   "title": "Dad has habits now"
+  },
+  {
+   "version": "1.63",
+   "date": "2026-11-17T12:50:14Z",
+   "title": "Every dad has his own face"
+  },
+  {
+   "version": "1.62",
+   "date": "2026-11-17T04:47:48Z",
+   "title": "Brain games pay tickets"
+  },
+  {
+   "version": "1.61",
+   "date": "2026-11-17T04:41:25Z",
+   "title": "Pick a skin tone for your dad"
+  },
+  {
+   "version": "1.60",
+   "date": "2026-11-17T04:39:37Z",
+   "title": "A board to think on"
+  },
+  {
+   "version": "1.59",
+   "date": "2026-11-17T04:28:36Z",
+   "title": "Inside the garage"
+  },
+  {
+   "version": "1.58",
+   "date": "2026-11-17T04:23:04Z",
+   "title": "Grammar you can drag and text"
+  },
+  {
+   "version": "1.57",
+   "date": "2026-11-17T03:59:36Z",
+   "title": "Puzzle Run is a real run"
+  },
+  {
+   "version": "1.56",
+   "date": "2026-11-17T03:56:09Z",
+   "title": "Vocab Duel is a real duel"
+  },
+  {
+   "version": "1.55",
+   "date": "2026-11-17T03:19:13Z",
+   "title": "Boss music"
+  },
+  {
+   "version": "1.54",
+   "date": "2026-11-17T01:37:56Z",
+   "title": "Two new arcade cabinets: Garage Stack and Remote Hunt"
+  },
+  {
+   "version": "1.53",
+   "date": "2026-11-17T01:32:56Z",
+   "title": "Beat the dads' scores on the cartridge"
+  },
+  {
+   "version": "1.52",
+   "date": "2026-11-17T01:24:28Z",
+   "title": "Cartridge fragments"
+  },
+  {
+   "version": "1.51",
+   "date": "2026-11-16T20:54:32Z",
+   "title": "The Mall Arcade opens: tickets and a Prize Counter"
+  },
+  {
+   "version": "1.50",
+   "date": "2026-11-16T19:59:40Z",
+   "title": "Our own icons, and every dad has his own rhythm"
+  },
+  {
+   "version": "1.49",
+   "date": "2026-11-16T19:57:58Z",
+   "title": "Pictures, not just words"
+  },
+  {
+   "version": "1.48",
+   "date": "2026-11-16T19:55:23Z",
+   "title": "The games wear your look"
+  },
+  {
+   "version": "1.47",
+   "date": "2026-11-16T19:54:16Z",
+   "title": "Undo, streaks and a page that's yours"
+  },
+  {
+   "version": "1.46",
+   "date": "2026-11-16T19:52:17Z",
+   "title": "Easier on the eyes and the battery"
+  },
+  {
+   "version": "1.45",
+   "date": "2026-11-16T19:45:56Z",
+   "title": "Dad's Safe, every day"
+  },
+  {
+   "version": "1.44",
+   "date": "2026-11-16T19:39:11Z",
+   "title": "A tidier welcome"
+  },
+  {
+   "version": "1.43",
+   "date": "2026-11-16T19:38:08Z",
+   "title": "Easier to find the good stuff"
+  },
+  {
+   "version": "1.42",
+   "date": "2026-11-16T19:36:12Z",
+   "title": "Dad's awake"
+  },
+  {
+   "version": "1.41",
+   "date": "2026-11-16T14:57:36Z",
+   "title": "No more scrolling for your tiles"
+  },
+  {
+   "version": "1.40",
+   "date": "2026-11-16T04:21:10Z",
+   "title": "Three more ways across"
+  },
+  {
+   "version": "1.39",
+   "date": "2026-11-16T03:52:24Z",
+   "title": "Always a way back"
+  },
+  {
+   "version": "1.38",
+   "date": "2026-11-16T03:39:58Z",
+   "title": "Easier to get out of things"
+  },
+  {
+   "version": "1.37",
+   "date": "2026-11-16T03:05:43Z",
+   "title": "Hands-on, properly"
+  },
+  {
+   "version": "1.36",
+   "date": "2026-11-11T19:09:07Z",
+   "title": "Nice try, champ"
+  },
+  {
+   "version": "1.35",
+   "date": "2026-11-11T17:28:54Z",
+   "title": "Keep the streak alive"
+  },
+  {
+   "version": "1.34",
+   "date": "2026-11-11T17:25:41Z",
+   "title": "A proper hello"
+  },
+  {
+   "version": "1.33",
+   "date": "2026-11-11T17:25:41Z",
+   "title": "A backup voice, still a dad"
+  },
+  {
+   "version": "1.32",
+   "date": "2026-11-11T04:15:13Z",
+   "title": "Every dad has his own board"
+  },
+  {
+   "version": "1.31",
+   "date": "2026-11-11T04:15:13Z",
+   "title": "Tidier menus"
+  },
+  {
+   "version": "1.30",
+   "date": "2026-11-10T22:16:25Z",
+   "title": "The cartridge game, remastered"
+  },
+  {
+   "version": "1.29",
+   "date": "2026-11-10T22:16:25Z",
+   "title": "Earn it, then flaunt it"
+  },
+  {
+   "version": "1.28",
+   "date": "2026-11-10T15:53:19Z",
+   "title": "Know when to fold 'em"
+  },
+  {
+   "version": "1.27",
+   "date": "2026-11-10T01:05:19Z",
+   "title": "One clock, three jobs"
+  },
+  {
+   "version": "1.26",
+   "date": "2026-11-10T01:05:19Z",
+   "title": "Tile Talk: beat Dad at words"
+  },
+  {
+   "version": "1.25",
+   "date": "2026-11-10T01:05:19Z",
+   "title": "Grammar with Dad"
+  },
+  {
+   "version": "1.24",
+   "date": "2026-11-09T13:58:39Z",
+   "title": "Vocabulary with Dad"
+  },
+  {
+   "version": "1.23",
+   "date": "2026-11-09T13:45:05Z",
+   "title": "Everything in thumb's reach"
+  },
+  {
+   "version": "1.22",
+   "date": "2026-11-09T13:45:05Z",
+   "title": "Talk to your folks: Marathi and Bengali"
+  },
+  {
+   "version": "1.21",
+   "date": "2026-11-02T06:00:13Z",
+   "title": "New voices and a few secrets"
+  },
+  {
+   "version": "1.20",
+   "date": "2026-10-28T18:48:02Z",
+   "title": "Study Hall, Teacher Dads, maths and Spanish"
+  }
+ ],
+ "milestones": [
+  {
+   "date": "2026-10-28",
+   "label": "Web app live",
+   "detail": "From a CONL725 terminal chatbot to robodad.app in one day"
+  },
+  {
+   "date": "2026-11-02",
+   "label": "Android app and closed testing",
+   "detail": "WebView app, 12+ testers"
+  },
+  {
+   "date": "2026-11-19",
+   "label": "Production readiness",
+   "detail": "Safety pass, CI-gated deploys, Play access requested"
+  },
+  {
+   "date": "2026-11-29",
+   "label": "Live on Google Play",
+   "detail": "Canada, US, UK and India"
+  },
+  {
+   "date": "2026-11-30",
+   "label": "O.T.T.O split out",
+   "detail": "One repo, two apps, one clear promise each"
+  },
+  {
+   "date": "2026-12-07",
+   "label": "v2.0",
+   "detail": "Motion games with their own jobs"
+  },
+  {
+   "date": "2026-12-28",
+   "label": "Novel release",
+   "detail": "Same Both Ways, the RoboDad story, on Kobo"
+  }
+ ],
+ "signals": [
+  {
+   "name": "Spillover, last sprint",
+   "value": 0,
+   "unit": "%",
+   "status": "ok",
+   "rule": "Green under 10%, amber under 25%",
+   "decision": "Commit to less next sprint, or split stories smaller."
+  },
+  {
+   "name": "Backlog estimated",
+   "value": 20,
+   "unit": "%",
+   "status": "act",
+   "rule": "Green at 80%+",
+   "decision": "Hold a refinement session before planning if this drops."
+  },
+  {
+   "name": "Work in progress",
+   "value": 0,
+   "unit": " items",
+   "status": "ok",
+   "rule": "Green at 3 or fewer for a one-person team",
+   "decision": "Stop starting, start finishing."
+  },
+  {
+   "name": "PR cycle time (median)",
+   "value": 0.3,
+   "unit": " h",
+   "status": "ok",
+   "rule": "Green under a day",
+   "decision": "If it climbs, ship smaller PRs and review the same day."
+  },
+  {
+   "name": "Days since last release",
+   "value": 0,
+   "unit": " d",
+   "status": "ok",
+   "rule": "Green within a week",
+   "decision": "Teens notice a stale app. Cut a small release or post the roadmap."
+  }
+ ]
+}
