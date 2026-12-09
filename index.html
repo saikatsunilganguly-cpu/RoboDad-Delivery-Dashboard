@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboDad Delivery Dashboard</title>
+<meta name="claude:search" content="A live delivery dashboard for the RoboDad app, built from its Jira board and GitHub history. It shows sprint velocity, every release on a timeline, the current sprint's burnup, weekly shipping rhythm, epic progress and health signals, in an 80s arcade look with yellow, pink and cyan on near-black. Similar to an agile sprint report or engineering metrics scoreboard.">
+<meta name="description" content="Live sprint velocity, releases and delivery signals for RoboDad, updated automatically from Jira and GitHub.">
+<meta property="og:title" content="RoboDad Delivery: live from Jira and GitHub">
+<meta property="og:description" content="A real product run with real Scrum: sprints, releases and delivery signals, updated automatically.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a graphics-desk delivery report with an arcade cabinet's swagger; finding first, numbers next, then what to do.
+   IDEA: an arcade high-score cabinet, where sprints are levels and every release is a pixel.
+   PICTURE: the release timeline, one pixel per release stacked by day over sprint bands, milestones flagged.
+   COLOUR and TYPE: RoboDad Arcade Night in both themes: near-black ground, yellow first-read, pink punch, cyan support; Bagel Fat One marquee, Nunito text.
+   LAYOUT: marquee + finding, scoreboard, full-width timeline, then paired panels, signals, releases, how it works, cabinet stripe. */
+:root{color-scheme:dark;--bg:#0B0B1E;--sf:#1A1A3A;--deep:#05050F;--line:#2A2A55;--ink:#F5F3FF;--mu:#C9C6FF;--y:#FFE14D;--p:#FF3D7F;--pi:#FF6E9C;--c:#00E0C6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--c)}a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Bagel Fat One","Fredoka",system-ui,sans-serif;font-weight:400;text-transform:uppercase;color:var(--y);text-shadow:4px 4px 0 var(--p);letter-spacing:.01em;line-height:1}
+h2{font:800 clamp(22px,2.6vw,28px)/1.15 Nunito,sans-serif;margin:0 0 6px;text-wrap:balance}
+.dec{color:var(--mu);font-size:14px;margin:0 0 18px}.dec b{color:var(--c)}
+.card{background:var(--sf);border-radius:16px;padding:18px}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}.num{font-variant-numeric:tabular-nums}
+.tip{position:fixed;pointer-events:none;background:var(--deep);border:2px solid var(--c);border-radius:8px;padding:8px 10px;font-size:13px;max-width:260px;z-index:9;display:none;box-shadow:4px 4px 0 var(--p)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="tip" id="tip" role="status"></div>
+
+<style>
+.top{position:relative;overflow:hidden}
+.star{position:absolute;width:8px;height:8px}
+.mark{font-size:clamp(34px,5.4vw,52px)}
+.find{font:800 clamp(22px,3vw,32px)/1.2 Nunito,sans-serif;margin:18px 0 8px;text-wrap:balance}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.now{background:var(--sf);border-radius:16px;padding:20px;box-shadow:8px 8px 0 var(--p)}
+.now .k{font-size:13px;font-weight:800;color:var(--c)}.now .nm{font-weight:800;font-size:18px;margin:2px 0 8px}
+.now .v{font:400 clamp(40px,5vw,60px)/1 "Bagel Fat One",sans-serif;color:var(--y)}.now .s{font-size:14px;color:var(--mu)}.now .g{font-size:14px;margin:10px 0 0}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.sub{color:var(--mu);margin:0;max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--c);color:var(--c);font-weight:800;font-size:14px;text-decoration:none}
+.pill.cta{background:var(--y);color:var(--bg);border-color:var(--y);box-shadow:4px 4px 0 var(--deep)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--mu)}
+.dot{width:10px;height:10px;background:var(--c);animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+</style>
+<header class="band top">
+  <i class="star" style="background:var(--c);top:22px;right:8%"></i><i class="star" style="background:var(--p);top:64px;right:16%"></i><i class="star" style="background:var(--y);top:30px;right:27%"></i><i class="star" style="background:var(--c);bottom:24px;right:4%"></i>
+  <div class="wrap hero"><div>
+    <div class="disp mark">RoboDad delivery</div>
+    <p class="find" id="finding">A real product, run with real Scrum.</p>
+    <p class="sub" id="lede">RoboDad is a free app for teens: a dad to talk to, learn with and play against. This page reads its Jira board and GitHub history and updates itself.</p>
+    <div class="row">
+      <span class="live"><i class="dot"></i><span id="updated">Loading the latest data…</span></span>
+    </div>
+    <div class="row" id="links"></div>
+  </div><div class="now" id="now" aria-live="polite"></div></div>
+</header>
+
+<style>
+.score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{background:var(--sf);border-radius:16px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:4px}
+.tile .k{font-size:13px;font-weight:800;color:var(--mu)}
+.tile .v{font:400 clamp(30px,3.6vw,44px)/1 "Bagel Fat One",sans-serif;color:var(--y);font-variant-numeric:tabular-nums}
+.tile .s{font-size:13px;color:var(--mu)}
+.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin:6px 0 2px}.meter i{display:block;height:100%;background:var(--y)}
+@media(max-width:860px){.score{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" style="padding-top:0" aria-label="Scoreboard">
+  <div class="wrap score" id="score"></div>
+</section>
+
+<style>
+.tl{height:300px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mu);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+@media(max-width:600px){.tl{height:260px}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="tlTitle">Every release, one pixel each</h2>
+    <p class="dec"><b>Decision it informs:</b> are we still shipping in small, steady steps, or batching risk into big drops?</p>
+    <div class="card"><div class="fig tl" id="tl"></div>
+      <div class="legend"><span><i style="background:var(--y)"></i>One release</span><span><i style="background:var(--p)"></i>Milestone</span><span><i style="background:var(--line)"></i>Sprint (two weeks)</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.vel{height:240px}.burn{height:180px}
+.goals{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;font-size:14px}
+.goals b{color:var(--y);font-family:"Bagel Fat One",sans-serif;font-weight:400;margin-right:6px}
+.items{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;font-size:14px}
+.items li{display:flex;gap:10px;align-items:baseline}.items .st{flex:none;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;border:2px solid var(--line);color:var(--mu)}
+.items .st.done{border-color:var(--c);color:var(--c)}.items .st.indeterminate{border-color:var(--y);color:var(--y)}
+.items .pt{margin-left:auto;flex:none;color:var(--mu);font-size:12px}
+.note{font-size:13px;color:var(--mu);margin:12px 0 0}
+@media(max-width:860px){.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap pair">
+    <div>
+      <h2>Velocity by sprint</h2>
+      <p class="dec"><b>Decision it informs:</b> how much to commit to next sprint.</p>
+      <div class="card"><div class="fig vel" id="vel"></div><ul class="goals" id="goals"></ul>
+        <p class="note">Sprints 1 to 3 were rebuilt on 8 Dec 2026 from the commit history and the in-app changelog. From Sprint 4 on, the board is updated as the work happens.</p></div>
+    </div>
+    <div>
+      <h2 id="curTitle">This sprint</h2>
+      <p class="dec"><b>Decision it informs:</b> what to drop or swap if the sprint is behind its line.</p>
+      <div class="card"><div class="fig burn" id="burn"></div><ul class="items" id="items"></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mult{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mult .card{padding:14px}.mult h3{margin:0;font-size:14px;font-weight:800;color:var(--mu)}
+.mini{height:120px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.flow div{background:var(--sf);border-radius:16px;padding:12px 16px}.flow b{display:block;font:400 26px/1.1 "Bagel Fat One",sans-serif;color:var(--c)}.flow span{font-size:13px;color:var(--mu)}
+@media(max-width:760px){.mult{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Shipping rhythm, week by week</h2>
+    <p class="dec"><b>Decision it informs:</b> whether work is flowing to users or piling up unreleased.</p>
+    <div class="mult" id="mult"></div>
+    <div class="flow" id="flow"></div>
+  </div>
+</section>
+
+<style>
+.ep{display:grid;gap:12px}
+.ep .r{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em;gap:14px;align-items:center;font-size:14px}
+.ep .bar{height:18px;border-radius:999px;background:var(--line);display:flex;overflow:hidden;gap:2px}
+.ep .bar i{display:block;height:100%}.ep .n{text-align:right;color:var(--mu);font-size:13px}
+@media(max-width:600px){.ep .r{grid-template-columns:minmax(0,1fr) 6.5em}.ep .bar{grid-column:1/-1;order:3}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Where the effort went</h2>
+    <p class="dec"><b>Decision it informs:</b> whether the time is going to what the roadmap says matters.</p>
+    <div class="card ep" id="epics"></div>
+    <div class="legend"><span><i style="background:var(--y)"></i>Done (story points)</span><span><i style="background:var(--mu)"></i>Still open</span></div>
+  </div>
+</section>
+
+<style>
+.sig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.sig .card{display:flex;flex-direction:column;gap:6px;border-top:6px solid var(--line)}
+.sig .ok{border-top-color:var(--c)}.sig .watch{border-top-color:var(--y)}.sig .act{border-top-color:var(--p)}
+.badge{font-size:12px;font-weight:800;display:inline-flex;gap:6px;align-items:center}
+.ok .badge{color:var(--c)}.watch .badge{color:var(--y)}.act .badge{color:var(--pi)}
+.sig .v{font:400 28px/1 "Bagel Fat One",sans-serif}.sig .nm{font-weight:800}.sig .ru,.sig .de{font-size:13px;color:var(--mu)}
+@media(max-width:1080px){.sig{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sig{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Signals and what I do about them</h2>
+    <p class="dec">Each one has a rule and an action. If a signal can't change a decision, it doesn't belong here.</p>
+    <div class="sig" id="sig"></div>
+  </div>
+</section>
+
+<style>
+.rel{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rel li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px}
+.rel .vn{font:400 20px/1.2 "Bagel Fat One",sans-serif;color:var(--y)}
+.rel .t{font-weight:800}.rel .d{font-size:13px;color:var(--mu)}
+.ms{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line);display:grid;gap:14px}
+.ms li{position:relative}.ms li::before{content:"";position:absolute;left:-26px;top:5px;width:13px;height:13px;background:var(--p);box-shadow:3px 3px 0 var(--c)}
+.ms li.next::before{background:var(--bg);border:2px solid var(--p);box-shadow:none}
+.ms .dt{font-size:13px;color:var(--mu)}.ms .lb{font-weight:800}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap pair">
+    <div><h2>Latest releases</h2><p class="dec">Straight from the in-app changelog, written in Dad's voice.</p><div class="card"><ul class="rel" id="rel"></ul></div></div>
+    <div><h2>Milestones</h2><p class="dec">The dates that mattered, and the next one.</p><div class="card"><ul class="ms" id="ms"></ul></div></div>
+  </div>
+</section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+.how div{background:var(--sf);border-radius:16px;padding:16px;font-size:14px}.how b{display:block;color:var(--c);font-size:15px}
+.foot{color:var(--mu);font-size:14px;margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 20px}
+.stripe{height:24px;background:linear-gradient(var(--p) 0 8px,var(--y) 8px 16px,var(--c) 16px 24px)}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>How this page stays live</h2>
+    <p class="dec">No one updates this page by hand.</p>
+    <div class="how">
+      <div><b>1. The work is tracked</b>Stories, story points and two-week sprints on a Jira Scrum board. Code, pull requests and releases in GitHub.</div>
+      <div><b>2. A robot collects it</b>A scheduled GitHub Action reads the Jira and GitHub APIs every few hours and works out velocity, flow, the forecast and the signals.</div>
+      <div><b>3. This page redraws</b>The action publishes fresh numbers to GitHub Pages. Close a story or ship a release, and it shows up here.</div>
+    </div>
+    <div class="foot" id="foot"></div>
+  </div>
+</section>
+<div class="stripe" aria-hidden="true"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n == null ? '–' : (Math.round(n * 10) / 10).toLocaleString('en-CA');
+const day = s => { const d = new Date(s); return d.toLocaleDateString('en-CA', {day: 'numeric', month: 'short'}); };
+const DAY = 864e5;
+const tip = $('tip');
+function showTip(e, html){ tip.innerHTML = html; tip.style.display = 'block';
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8), y = e.clientY + 16 + tip.offsetHeight > innerHeight ? e.clientY - tip.offsetHeight - 10 : e.clientY + 16;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px'; }
+const hideTip = () => tip.style.display = 'none';
+function bindTips(root){ root.querySelectorAll('[data-tip]').forEach(el => {
+  el.addEventListener('pointermove', e => showTip(e, el.dataset.tip)); el.addEventListener('pointerleave', hideTip);
+  el.addEventListener('focus', () => { const r = el.getBoundingClientRect(); showTip({clientX: r.left, clientY: r.bottom}, el.dataset.tip); }); el.addEventListener('blur', hideTip); }); }
+function chart(el, draw){ const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.appendChild(svg);
+  const run = () => { const W = el.clientWidth, H = el.clientHeight; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = draw(W, H); bindTips(svg); };
+  const ro = new ResizeObserver(run); ro.observe(el); }
+const ago = t => { const m = Math.round((Date.now() - new Date(t)) / 6e4); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
+
+function render(d){
+  const T = d.totals, A = d.active, F = d.forecast, C = d.config || {};
+  const nSpr = d.sprints.length;
+  $('finding').textContent = `${T.releases} releases and ${fmt(T.points_done)} story points shipped in ${T.days_live} days, across ${nSpr} two-week sprints.`;
+  $('updated').textContent = `Live from Jira and GitHub · updated ${ago(d.generated_at)} (${new Date(d.generated_at).toLocaleString('en-CA', {dateStyle: 'medium', timeStyle: 'short'})})`;
+  const links = [[C.play_url, 'Get it on Google Play', 'cta'], [C.app_url, 'Try robodad.app', ''], [d.sources.repo, 'Code on GitHub', ''], [d.sources.jira_board, 'Jira board', '']];
+  $('links').innerHTML = links.filter(l => l[0]).map(l => `<a class="pill ${l[2]}" href="${esc(l[0])}">${esc(l[1])}</a>`).join('');
+
+  const tiles = [];
+  $('now').innerHTML = A ? `<div class="k">Sprint in progress</div><div class="nm">${esc(A.name.replace(/^RoboDad /, ''))}</div>
+    <div class="v">Day ${A.day}<span style="font-size:.45em"> of ${A.days}</span></div>
+    <div class="meter" role="img" aria-label="${fmt(A.points_done)} of ${fmt(A.points_total)} points done"><i style="width:${A.points_total ? 100 * A.points_done / A.points_total : 0}%"></i></div>
+    <div class="s">${fmt(A.points_done)} of ${fmt(A.points_total)} points done · ${A.items_done} of ${A.items_total} items · ends ${day(A.end)}</div>
+    <p class="g"><b style="color:var(--y)">Goal:</b> ${esc(A.goal)}</p>` : `<div class="k">Between sprints</div><div class="nm">Planning the next one</div>`;
+  tiles.push(`<div class="tile"><span class="k">Shipped so far</span><span class="v">${T.stories_done}</span><span class="s">stories · ${fmt(T.points_done)} points</span></div>`);
+  tiles.push(`<div class="tile"><span class="k">Releases</span><span class="v">${T.releases}</span><span class="s">latest v${esc(T.latest_version)} on ${day(T.latest_release_date)}</span></div>`);
+  tiles.push(`<div class="tile"><span class="k">Velocity</span><span class="v">${fmt(T.velocity_avg3)}</span><span class="s">points a sprint (last ${Math.min(3, T.sprints_closed)} sprints)</span></div>`);
+  tiles.push(`<div class="tile"><span class="k">Forecast, open backlog</span><span class="v">${F.p85_date ? day(F.p85_date) : '–'}</span><span class="s">${F.open_items} items left · 85% confidence (Monte Carlo)</span></div>`);
+  $('score').innerHTML = tiles.join('');
+
+  // Release timeline: one pixel per release, stacked by day, over sprint bands.
+  const rel = d.all_releases.map(r => ({...r, t: new Date(r.date)})), ms = d.milestones || [];
+  const t0 = new Date(Math.min(new Date(d.sprints[0]?.start || rel.at(-1).t), ...rel.map(r => +r.t)));
+  const tEnd = new Date(Math.max(Date.now(), ...d.sprints.map(s => +new Date(s.end))));
+  const byDay = {}; rel.forEach(r => { const k = r.date.slice(0, 10); (byDay[k] = byDay[k] || []).push(r); });
+  const maxStack = Math.max(...Object.values(byDay).map(v => v.length));
+  $('tlTitle').textContent = `Every release, one pixel each: ${T.releases} since ${day(t0)}`;
+  chart($('tl'), (W, H) => {
+    const L = 8, R = 8, top = 46, base = H - 34, x = t => L + (W - L - R) * (t - t0) / (tEnd - t0);
+    const px = Math.max(4, Math.min(10, Math.floor((W - L - R) * DAY / (tEnd - t0)) - 2)), step = Math.min(px + 2, (base - top) / maxStack);
+    let s = '';
+    d.sprints.forEach((sp, i) => { const a = x(new Date(sp.start)), b = x(new Date(sp.end));
+      s += `<rect x="${a}" y="${top - 18}" width="${Math.max(0, b - a - 2)}" height="${base - top + 18}" rx="6" fill="${i % 2 ? '#141432' : '#1F1F44'}"/>
+        <text x="${a + 6}" y="${base + 20}" fill="#C9C6FF" font-size="12" font-weight="800">${esc(sp.short)}${W > 560 ? ' · ' + fmt(sp.completed_points) + ' pts' : ''}</text>`; });
+    Object.entries(byDay).forEach(([k, list]) => { const cx = x(new Date(k + 'T12:00:00Z')) - px / 2;
+      list.forEach((r, j) => { s += `<rect tabindex="0" x="${cx}" y="${base - (j + 1) * step}" width="${px}" height="${Math.max(2, step - 2)}" fill="#FFE14D" data-tip="<b>v${esc(r.version)}</b> · ${day(r.date)}<br>${esc(r.title)}"/>`; }); });
+    s += `<line x1="${L}" x2="${W - R}" y1="${base}" y2="${base}" stroke="#2A2A55" stroke-width="2"/>`;
+    let lastX = -999, lane = 0;
+    ms.forEach(m => { const mx = x(new Date(m.date + 'T12:00:00Z')); if (mx < L || mx > W) return;
+      lane = mx - lastX < 120 ? (lane + 1) % 2 : 0; lastX = mx; const ly = 12 + lane * 16, future = new Date(m.date) > Date.now();
+      s += `<line x1="${mx}" x2="${mx}" y1="${ly + 4}" y2="${base}" stroke="#FF3D7F" stroke-width="2" stroke-dasharray="${future ? '4 4' : '0'}"/>
+        <rect x="${mx - 5}" y="${ly - 2}" width="10" height="10" fill="#FF3D7F" tabindex="0" data-tip="<b>${esc(m.label)}</b> · ${day(m.date + 'T12:00:00Z')}<br>${esc(m.detail || '')}"/>`;
+      if (W > 640) s += `<text x="${mx + 9}" y="${ly + 7}" fill="#F5F3FF" font-size="12" font-weight="800">${esc(m.label)}</text>`; });
+    const nx = x(new Date()), right = nx < W - 50; s += `<line x1="${nx}" x2="${nx}" y1="${top}" y2="${base}" stroke="#00E0C6" stroke-width="2"/><text x="${right ? nx + 5 : nx - 5}" y="${base - 8}" fill="#00E0C6" font-size="11" font-weight="800" text-anchor="${right ? 'start' : 'end'}">today</text>`;
+    return s; });
+
+  // Velocity bars (completed points per sprint; the active sprint shows its scope as an outline).
+  const sp = d.sprints, vmax = Math.max(...sp.map(s => Math.max(s.completed_points, s.scope_points)), 1);
+  chart($('vel'), (W, H) => { const top = 22, base = H - 26, bw = Math.min(70, (W - 20) / sp.length - 18); let s = '';
+    [0.5, 1].forEach(f => { const y = base - (base - top) * f; s += `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#2A2A55"/><text x="0" y="${y - 4}" fill="#C9C6FF" font-size="11">${Math.round(vmax * f)}</text>`; });
+    sp.forEach((r, i) => { const cx = (W / sp.length) * (i + .5), h = (base - top) * r.completed_points / vmax, hs = (base - top) * r.scope_points / vmax;
+      const tipT = `<b>${esc(r.name)}</b><br>${fmt(r.completed_points)} points done (${r.completed_items} items)${r.state === 'active' ? `<br>${fmt(r.scope_points)} points planned` : ''}${r.spill_items ? `<br>${r.spill_items} items spilled over` : ''}`;
+      if (r.state === 'active') s += `<rect x="${cx - bw / 2}" y="${base - hs}" width="${bw}" height="${hs}" rx="4" fill="none" stroke="#FFE14D" stroke-width="2" stroke-dasharray="5 4"/>`;
+      s += `<rect tabindex="0" x="${cx - bw / 2}" y="${base - h}" width="${bw}" height="${Math.max(h, 1)}" rx="4" fill="#FFE14D" data-tip="${esc(tipT)}"/>
+        <text x="${cx}" y="${base - Math.max(h, hs) - 6}" fill="#F5F3FF" font-size="12" font-weight="800" text-anchor="middle">${fmt(r.completed_points)}</text>
+        <text x="${cx}" y="${H - 6}" fill="#C9C6FF" font-size="12" font-weight="800" text-anchor="middle">${esc(r.short)}${r.state === 'active' ? ' (now)' : ''}</text>`; });
+    return s + `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="#2A2A55" stroke-width="2"/>`; });
+  $('goals').innerHTML = sp.map(r => `<li><b>${esc(r.short)}</b>${esc(r.goal)}</li>`).join('');
+
+  // Current sprint burnup and items.
+  if (A) {
+    $('curTitle').textContent = `This sprint: ${A.name.replace(/^RoboDad /, '')}`;
+    const s0 = new Date(A.start), s1 = new Date(A.end);
+    chart($('burn'), (W, H) => { const L = 4, top = 18, base = H - 22, x = t => L + (W - L - 8) * (t - s0) / (s1 - s0), y = v => base - (base - top) * v / Math.max(A.points_total, 1);
+      let s = `<line x1="${x(s0)}" y1="${y(0)}" x2="${x(s1)}" y2="${y(A.points_total)}" stroke="#C9C6FF" stroke-width="2" stroke-dasharray="4 5"/>
+        <line x1="${L}" x2="${W - 8}" y1="${y(A.points_total)}" y2="${y(A.points_total)}" stroke="#2A2A55" stroke-width="2"/>
+        <text x="${W - 8}" y="${y(A.points_total) - 6}" fill="#C9C6FF" font-size="11" text-anchor="end">scope ${fmt(A.points_total)} pts</text>`;
+      const pts = A.burnup.map(b => [x(new Date(b.date + 'T23:00:00Z')), y(b.done), b]);
+      s += `<polyline fill="none" stroke="#FFE14D" stroke-width="2" points="${pts.map(p => p[0] + ',' + p[1]).join(' ')}"/>`;
+      pts.forEach(p => s += `<circle tabindex="0" cx="${p[0]}" cy="${p[1]}" r="5" fill="#FFE14D" stroke="#1A1A3A" stroke-width="2" data-tip="${day(p[2].date + 'T12:00:00Z')}: ${fmt(p[2].done)} points done"/>`);
+      s += `<text x="${L}" y="${H - 4}" fill="#C9C6FF" font-size="11">${day(A.start)}</text><text x="${W - 8}" y="${H - 4}" fill="#C9C6FF" font-size="11" text-anchor="end">${day(A.end)}</text>`;
+      return s; });
+    const label = {done: 'Done', indeterminate: 'In progress', new: 'To do'};
+    $('items').innerHTML = d.active_items.map(i => `<li><span class="st ${esc(i.cat)}">${label[i.cat] || esc(i.status)}</span><span>${esc(i.summary)}</span><span class="pt num">${i.points ? fmt(i.points) + ' pts' : ''}</span></li>`).join('');
+  }
+
+  // Weekly small multiples: one measure per chart, shared weeks.
+  const wk = d.weekly, series = [['commits', 'Commits a week'], ['prs', 'Pull requests merged a week'], ['releases', 'Releases a week']];
+  $('mult').innerHTML = series.map(([k, t]) => `<div class="card"><h3>${t}</h3><div class="fig mini" id="m_${k}"></div></div>`).join('');
+  series.forEach(([k]) => { const mx = Math.max(...wk.map(w => w[k]), 1);
+    chart($('m_' + k), (W, H) => { const top = 18, base = H - 20, bw = (W / wk.length) - 4; let s = '';
+      wk.forEach((w, i) => { const h = (base - top) * w[k] / mx, x0 = i * (W / wk.length) + 2;
+        s += `<rect tabindex="0" x="${x0}" y="${base - h}" width="${bw}" height="${Math.max(h, 1)}" rx="3" fill="#00E0C6" data-tip="Week of ${day(w.week + 'T12:00:00Z')}: <b>${w[k]}</b>"/>`;
+        if (w[k] === mx) s += `<text x="${x0 + bw / 2}" y="${base - h - 5}" fill="#F5F3FF" font-size="11" font-weight="800" text-anchor="middle">${w[k]}</text>`; });
+      s += `<text x="0" y="${H - 4}" fill="#C9C6FF" font-size="11">${day(wk[0].week + 'T12:00:00Z')}</text><text x="${W}" y="${H - 4}" fill="#C9C6FF" font-size="11" text-anchor="end">this week</text>`;
+      return s; }); });
+  const fl = d.flow;
+  $('flow').innerHTML = [[fl.prs_last14, 'pull requests merged, last 14 days'], [fl.releases_last14, 'releases, last 14 days'],
+    [fl.pr_cycle_median_h == null ? '–' : fmt(fl.pr_cycle_median_h) + ' h', 'median PR open to merge'], [fl.pr_cycle_p85_h == null ? '–' : fmt(fl.pr_cycle_p85_h) + ' h', '85th percentile PR open to merge']]
+    .map(([v, t]) => `<div><b class="num">${esc(v)}</b><span>${t}</span></div>`).join('');
+
+  // Epic progress.
+  const emax = Math.max(...d.epics.map(e => e.done_points + e.open_points), 1);
+  $('epics').innerHTML = d.epics.map(e => `<div class="r"><span>${esc(e.name)}</span><div class="bar" role="img" aria-label="${fmt(e.done_points)} points done, ${fmt(e.open_points)} open"
+     style="width:${100 * (e.done_points + e.open_points) / emax}%"><i style="width:${100 * e.done_points / Math.max(e.done_points + e.open_points, 1)}%;background:var(--y)"></i>${e.open_points ? `<i style="flex:1;background:var(--mu)"></i>` : ''}</div>
+     <span class="n num">${fmt(e.done_points)} done${e.open_items ? ` · ${e.open_items} open` : ''}</span></div>`).join('');
+
+  // Signals.
+  const lab = {ok: '■ On track', watch: '▲ Watch', act: '● Act now', na: '– No data yet'};
+  $('sig').innerHTML = d.signals.map(s => `<div class="card ${s.status}"><span class="badge">${lab[s.status]}</span><span class="nm">${esc(s.name)}</span>
+    <span class="v num">${s.value == null ? '–' : esc(fmt(s.value)) + esc(s.unit)}</span><span class="ru">${esc(s.rule)}</span><span class="de"><b style="color:var(--ink)">Then:</b> ${esc(s.decision)}</span></div>`).join('');
+
+  $('rel').innerHTML = d.releases.slice(0, 6).map(r => `<li><span class="vn">v${esc(r.version)}</span><div><div class="t">${esc(r.title)}</div><div class="d">${day(r.date)} · ${esc(r.items[0] || '')}</div></div></li>`).join('');
+  $('ms').innerHTML = ms.map(m => `<li class="${new Date(m.date + 'T23:59:00') > Date.now() ? 'next' : ''}"><div class="dt">${day(m.date + 'T12:00:00Z')}${new Date(m.date + 'T23:59:00') > Date.now() ? ' · coming up' : ''}</div><div class="lb">${esc(m.label)}</div><div class="dt">${esc(m.detail || '')}</div></li>`).join('');
+
+  $('foot').innerHTML = `<span>${C.owner ? `Built and run by <a href="${esc(C.owner_url)}">${esc(C.owner)}</a>, ${esc(C.owner_role)}` : ''}</span>
+    <span>${T.commits} commits · ${T.prs_merged} pull requests · ${d.sprints.length} sprints</span><span>RoboDad is an AI, not a real parent.</span>`;
+}
+
+fetch('data.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(render)
+  .catch(e => { $('updated').textContent = 'The latest numbers could not be loaded. Try again in a minute.'; console.error(e); });
+}
+</script>
+</body>
+</html>
