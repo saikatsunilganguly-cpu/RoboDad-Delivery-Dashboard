@@ -310,11 +310,14 @@ def compute(jira, gh, cfg, now):
                 n += 1
             runs.append(n)
         runs.sort()
-        anchor = parse_dt(active["end"]) if active else now
+        # Count from the end of the sprint in progress. Between sprints, or when a sprint has run
+        # past its end date, the next sprint starts now, so the forecast is never in the past.
+        running = active and parse_dt(active["end"]) >= now
+        anchor, ahead = (parse_dt(active["end"]), 1) if running else (now, 0)
         p50, p85 = runs[len(runs) // 2], runs[int(len(runs) * 0.85)]
         length = timedelta(days=cfg.get("sprint_length_days", 14))
         forecast.update({"p50_sprints": p50, "p85_sprints": p85,
-                         "p50_date": iso(anchor + (p50 - 1) * length), "p85_date": iso(anchor + (p85 - 1) * length)})
+                         "p50_date": iso(anchor + (p50 - ahead) * length), "p85_date": iso(anchor + (p85 - ahead) * length)})
 
     # ---- epics
     epic_rows = []

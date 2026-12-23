@@ -8,8 +8,6 @@ Most portfolio dashboards run on made-up data. This one runs on a real product.
 
 This repo turns that board and that code history into a public dashboard that **updates itself every hour**. Nobody edits the page by hand.
 
-The companion project, [Jira Delivery Intelligence](https://github.com/saikatsunilganguly-cpu/Jira-Delivery-Intelligence), shows the same thinking at enterprise scale (four teams in a fictional bank). This one proves it works on live data.
-
 ## What it shows, and the decision each part informs
 
 | Widget | Source | Decision it informs |

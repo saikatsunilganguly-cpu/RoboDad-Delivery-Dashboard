@@ -240,10 +240,11 @@ function render(d){
   $('links').innerHTML = links.filter(l => l[0]).map(l => `<a class="pill ${l[2]}" href="${esc(l[0])}">${esc(l[1])}</a>`).join('');
 
   const tiles = [];
-  $('now').innerHTML = A ? `<div class="k">Sprint in progress</div><div class="nm">${esc(A.name.replace(/^RoboDad /, ''))}</div>
+  const over = A && new Date(A.end) < Date.now();
+  $('now').innerHTML = A ? `<div class="k">${over ? 'Sprint finished, closing it out' : 'Sprint in progress'}</div><div class="nm">${esc(A.name.replace(/^RoboDad /, ''))}</div>
     <div class="v">Day ${A.day}<span style="font-size:.45em"> of ${A.days}</span></div>
     <div class="meter" role="img" aria-label="${fmt(A.points_done)} of ${fmt(A.points_total)} points done"><i style="width:${A.points_total ? 100 * A.points_done / A.points_total : 0}%"></i></div>
-    <div class="s">${fmt(A.points_done)} of ${fmt(A.points_total)} points done · ${A.items_done} of ${A.items_total} items · ends ${day(A.end)}</div>
+    <div class="s">${fmt(A.points_done)} of ${fmt(A.points_total)} points done · ${A.items_done} of ${A.items_total} items · ${over ? 'ended' : 'ends'} ${day(A.end)}</div>
     <p class="g"><b style="color:var(--y)">Goal:</b> ${esc(A.goal)}</p>` : `<div class="k">Between sprints</div><div class="nm">Planning the next one</div>`;
   tiles.push(`<div class="tile"><span class="k">Shipped so far</span><span class="v">${T.stories_done}</span><span class="s">stories · ${fmt(T.points_done)} points</span></div>`);
   tiles.push(`<div class="tile"><span class="k">Releases</span><span class="v">${T.releases}</span><span class="s">latest v${esc(T.latest_version)} on ${day(T.latest_release_date)}</span></div>`);
