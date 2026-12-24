@@ -6,7 +6,7 @@ Most portfolio dashboards run on made-up data. This one runs on a real product.
 
 [RoboDad](https://robodad.app) is a free app for teens: *a dad to talk to, learn with and play against.* It went from a coursework chatbot to [Google Play](https://play.google.com/store/apps/details?id=app.robodad) in about a month and is run as a one-person Scrum team: a Jira board, two-week sprints, story points, a changelog in Dad's voice, and every change shipped through pull requests in [robodadapp/robodad](https://github.com/robodadapp/robodad).
 
-This repo turns that board and that code history into a public dashboard that **updates itself every hour**. Nobody edits the page by hand.
+This repo turns that board and that code history into a public dashboard that **updates itself every few hours**. Nobody edits the page by hand.
 
 ## What it shows, and the decision each part informs
 
@@ -29,12 +29,12 @@ Every signal has a threshold and a "then" action. If a widget can't change a dec
 
 ```
 Jira Cloud (SCRUM board)  ─┐
-                           ├─►  GitHub Action, hourly  ─►  scripts/build_data.py  ─►  data.json  ─►  GitHub Pages
+                           ├─►  GitHub Action, scheduled  ─►  scripts/build_data.py  ─►  data.json  ─►  GitHub Pages
 GitHub (robodadapp/robodad)┘
 ```
 
 - `scripts/build_data.py` uses only the Python standard library. It reads sprints from the Jira Agile API, issues from the Jira search API, and commits, pull requests and the in-app changelog from GitHub. It then works out velocity, spillover, burnup, flow, the forecast and the signals.
-- `.github/workflows/refresh.yml` runs it every hour (and on demand), then deploys `index.html` and the fresh `data.json` to GitHub Pages. If Jira can't be reached, the page keeps the last good data instead of breaking.
+- `.github/workflows/refresh.yml` is scheduled hourly, though GitHub often delays or skips scheduled runs, so in practice it refreshes every few hours (and on demand), then deploys `index.html` and the fresh `data.json` to GitHub Pages. If Jira can't be reached, the page keeps the last good data instead of breaking.
 - `index.html` is a single file with no framework. It renders everything from `data.json`, in RoboDad's Arcade Night brand.
 - `dashboard.config.json` holds the Jira project, board and field IDs, the milestones, and the links.
 

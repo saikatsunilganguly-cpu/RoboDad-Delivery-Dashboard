@@ -233,8 +233,7 @@ const ago = t => { const m = Math.round((Date.now() - new Date(t)) / 6e4); retur
 
 function render(d){
   const T = d.totals, A = d.active, F = d.forecast, C = d.config || {};
-  const nSpr = d.sprints.length;
-  $('finding').textContent = `${T.releases} releases and ${fmt(T.points_done)} story points shipped in ${T.days_live} days, across ${nSpr} two-week sprints.`;
+  $('finding').textContent = `${T.releases} releases and ${fmt(T.points_done)} story points shipped in ${T.days_live} days, across ${T.sprints_closed} completed two-week sprints${A ? ' and the one in progress' : ''}.`;
   $('updated').textContent = `Live from Jira and GitHub · updated ${ago(d.generated_at)} (${new Date(d.generated_at).toLocaleString('en-CA', {dateStyle: 'medium', timeStyle: 'short'})})`;
   const links = [[C.play_url, 'Get it on Google Play', 'cta'], [C.app_url, 'Try robodad.app', ''], [d.sources.repo, 'Code on GitHub', ''], [d.sources.jira_board, 'Jira board', '']];
   $('links').innerHTML = links.filter(l => l[0]).map(l => `<a class="pill ${l[2]}" href="${esc(l[0])}">${esc(l[1])}</a>`).join('');
@@ -338,7 +337,7 @@ function render(d){
   $('ms').innerHTML = ms.map(m => `<li class="${new Date(m.date + 'T23:59:00') > Date.now() ? 'next' : ''}"><div class="dt">${day(m.date + 'T12:00:00Z')}${new Date(m.date + 'T23:59:00') > Date.now() ? ' · coming up' : ''}</div><div class="lb">${esc(m.label)}</div><div class="dt">${esc(m.detail || '')}</div></li>`).join('');
 
   $('foot').innerHTML = `<span>${C.owner ? `Built and run by <a href="${esc(C.owner_url)}">${esc(C.owner)}</a>, ${esc(C.owner_role)}` : ''}</span>
-    <span>${T.commits} commits · ${T.prs_merged} pull requests · ${d.sprints.length} sprints</span><span>RoboDad is an AI, not a real parent.</span>`;
+    <span>${T.commits} commits · ${T.prs_merged} pull requests · ${T.sprints_closed} completed sprints</span><span>RoboDad is an AI, not a real parent.</span>`;
 }
 
 fetch('data.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(render)
