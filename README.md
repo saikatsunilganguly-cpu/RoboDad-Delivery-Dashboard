@@ -51,13 +51,13 @@ python -m http.server  # then open http://localhost:8000
 ## Honest notes
 
 - Sprints 1 to 3 (26 Oct to 6 Dec 2026) were rebuilt on 8 Dec 2026 from 349 commits, 72 pull requests and the in-app changelog, so their burndowns aren't meaningful. From Sprint 4, the board is updated as the work happens.
-- It's a one-person team that builds with AI pair programming, which is why pull requests merge in minutes rather than days.
+- It's a one-person team that builds with AI pair programming, which is why pull requests merge in minutes rather than days. I own the decisions and review.
 - Throughput drives the forecast. Story points stay a planning aid.
 
 ## About me
 
 **Saikat Sunil Ganguly** · Agile Delivery Manager and Scrum Master, Toronto
-PMP · PMI-ACP · CSP-SM · A-CSM · SAFe RTE · 15+ years delivering in banking, retirement and wealth, ecommerce and hosting.
+PMP · PMI-ACP · CSP-SM · A-CSM · SAFe RTE · Nebius AI Leader · 15+ years delivering in banking, retirement and wealth, ecommerce and hosting.
 
 [LinkedIn](https://www.linkedin.com/in/saikatsunilganguly/)
 
